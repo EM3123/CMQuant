@@ -63,6 +63,16 @@ export const DAILY_ROTATION: DailyGame[] = [
     path: "/g/cap-rate",
     blurb: "Net operating income over the cap rate.",
   },
+  {
+    name: "Any Of Them",
+    path: "/g/any-of-them",
+    blurb: "The chance that at least one of them happens.",
+  },
+  {
+    name: "Order Book",
+    path: "/g/order-book",
+    blurb: "What a market order pays as it walks the book.",
+  },
 ];
 
 /**

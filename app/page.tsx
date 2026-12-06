@@ -140,6 +140,22 @@ const GAMES = [
     storageKey: "cmquant:caprate:best",
     wing: "Consulting",
   },
+  {
+    id: "ANY",
+    name: "Any Of Them",
+    skill: "The chance that at least one of several independent events happens",
+    href: "/g/any-of-them",
+    storageKey: "cmquant:anyofthem:best",
+    wing: "Consulting",
+  },
+  {
+    id: "BOK",
+    name: "Order Book",
+    skill: "What a market order actually pays as it walks the book",
+    href: "/g/order-book",
+    storageKey: "cmquant:orderbook:best",
+    wing: "Consulting",
+  },
 ];
 
 // Counted, never typed. The heading read "Seven games" over a table of

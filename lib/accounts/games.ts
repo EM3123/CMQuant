@@ -21,6 +21,8 @@ export const GAME_IDS = {
   "Market Size": "market-size",
   Breakeven: "breakeven",
   "Cap Rate": "cap-rate",
+  "Any Of Them": "any-of-them",
+  "Order Book": "order-book",
 } as const;
 
 export type GameId = (typeof GAME_IDS)[keyof typeof GAME_IDS];

@@ -75,6 +75,11 @@ const LABS = [
     name: "How heavy is the tail, and how sure am I?",
     skill: "The Hill estimator as a plot across k, not a single number",
   },
+  {
+    href: "/market-making",
+    name: "Market-making practice",
+    skill: "Probability and order-book arithmetic, original items",
+  },
 ];
 
 export default function ConsultingPage() {
