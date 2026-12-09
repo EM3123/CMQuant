@@ -1,149 +1,179 @@
-# 01 Beat The Odds
+# Beat The Odds
 
-**In plain words:** many probability questions have a standard tool. The skill is
-recognising which tool fits the question in a few seconds, then doing the
-arithmetic cleanly. Most mistakes come from using the wrong tool, not from bad
-arithmetic.
+> A timed probability quiz. Each question has a handful of answer choices and its
+> own short timer. No calculator. You win by spotting what *kind* of question it
+> is in a few seconds, because each kind has a shortcut.
 
-**What it trains:** choosing a method quickly, working with simple probabilities,
-and using mental shortcuts without losing accuracy.
+## What you will see
 
-**Prerequisites:** the meaning of probability as a number from 0 to 1; adding
-and multiplying fractions. Nothing more.
+Candidates describe about 25 minutes of multiple-choice probability questions,
+each with its own timer. Optiver has not published the format, so treat that as
+a rough guide and follow the instructions on the day.
 
-## 1. The core idea: name the tool before you compute
+A question in this style (made up for practice):
 
-Read the question, name its type, then pick the tool. This takes about five
-seconds and saves most of the time.
+> Two fair dice are rolled. What is the chance the total is 10 or more?
+> A) 1/12 B) 1/9 C) 1/6 D) 1/4 E) 5/18
 
-| If the question asks about | First tool | Why |
+The fast way: a total of 10 can happen 3 ways, 11 can happen 2 ways, 12 can
+happen 1 way. That is 6 ways out of 36, so the answer is **C) 1/6**.
+
+## The idea
+
+Almost every question is one of six kinds. Each kind has one tool that makes it
+quick. The slow, error-prone route is trying to list everything every time.
+
+| If the question asks… | Use this | In one line |
 |---|---|---|
-| An average count or total | **Linearity of expectation** | The expected value of a sum is the sum of expected values, even when the parts depend on each other. |
-| "At least one" of something | **Complement**: 1 − P(none) | "None" is usually a single product, and "at least one" is everything else. |
-| A test result, then a cause | **Natural frequencies** | Imagine 1,000 or 100,000 cases and count. |
-| Choosing or arranging | **Counting** (combinations, orderings) | Count the favourable outcomes out of all outcomes. |
-| Two dice or a deck | **A complete table** | Write every case once. Two dice give 36 cases, which is small enough to list. |
-| "Keep or roll again" | **Backward thinking** | Keep when the current value beats what you expect from continuing. |
+| "At least one…" | **The complement** | Work out the chance of *none*, then subtract from 1. |
+| "How many, on average…" | **Add up the averages** | The average of a total is the total of the averages. No independence needed. |
+| "Given that…" | **Shrink the list** | Cross out every case that does not fit what you were told, then count. |
+| "A test says yes, what is the chance it's true?" | **Count people** | Imagine 1,000 or 100,000 people and count who lands where. |
+| "How many ways…" | **Counting** | Ways you want, divided by all ways. |
+| "Keep it or try again?" | **Compare with the average of trying again** | Keep only if what you have beats what you expect from another go. |
 
-## 2. Worked examples
+## Worked examples
 
-All numbers in this section are checked by `scripts/verify-practice-docs.ts`.
+### 1. "Given that" shrinks the list
 
-### Example A: linearity, no independence needed [Verified]
+*Two dice. You are told at least one shows a 3. What is the chance the total is 7?*
 
-Roll a die four times. How many *different* faces do you expect to see?
+1. List the cases with at least one 3. The first die is 3 (6 cases) or the second
+   is 3 (6 cases), but (3,3) is counted twice. That leaves 11 cases.
+2. Which of these total 7? Only (3,4) and (4,3).
+3. Answer: **2/11**. Not 1/6, because being told something changes the list you
+   count from.
 
-Think of a face as "seen" or "not seen", and add up over the six faces. Face
-*f* is missing from all four rolls with probability (5/6)⁴. So the chance it
-is seen is 1 − (5/6)⁴, and the expected number of distinct faces is
+### 2. A test result: count people, not percentages
 
-6 × (1 − (5/6)⁴) ≈ **3.11**.
+*1% of people have a condition. A test catches 90% of people who have it, and
+wrongly says yes for 5% of people who don't. You test positive. What is the chance
+you have it?*
 
-Enumerating all 1,296 sequences gives the same answer. The method works even
-though the six "face seen" indicators are dependent.
+Picture 100,000 people:
 
-### Example B: a test and a rare condition [Verified]
+- 1,000 have it. 90% of them test positive: **900**.
+- 99,000 don't. 5% of them test positive anyway: **4,950**.
+- Everyone who tested positive: 900 + 4,950 = 5,850.
 
-A disease affects 1% of people. A test is positive for 90% of sick people and
-for 5% of healthy people. You test positive. What is the chance you are sick?
+Of those 5,850, only 900 actually have it. 900 ÷ 5,850 is about **15%**.
 
-Count 100,000 people:
-- 1,000 are sick, and 900 of them test positive.
-- 99,000 are healthy, and 4,950 of them test positive.
-- Positive tests: 900 + 4,950 = 5,850. Sick among them: 900.
+Most people say 90%. The rare condition is so rare that false alarms outnumber
+real cases.
 
-So the chance is 900 / 5,850 ≈ **15%**, not 90%. The base rate dominates. This
-is the most common error in this family, and natural frequencies avoid it.
+### 3. "On average, how many…": add up the averages
 
-### Example C: conditioning shrinks the sample space [Verified]
+*Roll a die four times. On average, how many different faces do you see?*
 
-Two dice. You are told at least one die shows a 3. What is the chance the sum is 7?
+Take one face, say 6. The chance it never shows in four rolls is (5/6)⁴ ≈ 0.48,
+so the chance it shows at least once is about 0.52. Every face has that same
+chance, and there are six faces, so the average is 6 × 0.52 ≈ **3.1** faces.
 
-There are 11 outcomes with at least one 3. Two of them sum to 7: (3,4) and
-(4,3). So the answer is **2/11**, not 1/6. The condition changes the set you
-count from.
+You never had to work out the chances of seeing exactly 2, 3 or 4 faces. That is
+the whole trick.
 
-### Example D: expected time to collect everything [Verified]
+### 4. Waiting to collect everything
 
-How many rolls do you expect until all six faces have appeared?
+*On average, how many rolls until you have seen all six faces?*
 
-When *k* faces have appeared, the wait for a new one is geometric with success
-probability (6 − k)/6, so its mean is 6/(6 − k). Adding the waits:
+Break it into stages. With 0 faces seen, the next roll is always new (1 roll).
+With 1 seen, a new face comes up 5 times in 6, so it takes 6/5 rolls on average.
+Keep going:
 
-6/6 + 6/5 + 6/4 + 6/3 + 6/2 + 6/1 = **14.7** rolls.
+6/6 + 6/5 + 6/4 + 6/3 + 6/2 + 6/1 = **14.7 rolls**.
 
-A dynamic programme over "faces seen so far" gives the same number.
+The last face is the slow one: 6 rolls on its own.
 
-## 3. Mental-arithmetic kit
+## Try these
 
-These are worth memorising. Each is either exact or a standard approximation.
+Give yourself about 60 seconds each before you open the answer.
 
-- **Decimals:** 1/3 ≈ .333, 1/6 ≈ .1667, 1/8 = .125, 1/9 ≈ .111, 1/12 ≈ .0833,
-  1/16 = .0625. [Standard]
-- **Exponential shortcut:** (1 − p)ⁿ ≈ e^(−np) for small p. e^(−1) ≈ .368,
-  e^(−2) ≈ .135. [Standard]
-- **Harmonic numbers:** H₆ = 1 + ½ + ⅓ + ¼ + ⅕ + ⅙ = 2.45. [Standard]
-- **Two dice, sum s:** the number of ways is 6 − |s − 7|, so the counts run
-  1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1. [Standard]
-- **Odds to probability:** odds in favour of *a* to *b* means *a*/(*a* + *b*). A bet that
-  pays *k* to 1 (you win *k* for each 1 staked) breaks even at 1/(*k* + 1). [Standard]
+**Q1.** Roll a die four times. What is the chance of at least one six?
 
-## 4. Strategy
+```answer
+Use the complement. The chance of no six in four rolls is (5/6)⁴ ≈ 0.482.
+So the chance of at least one six is 1 − 0.482 ≈ **0.518**, just over half.
+```
 
-1. **Name the type (5 s).** Use the table in section 1.
-2. **Set up (up to 30 s).** Write the sample space or the recursion.
-3. **Compute (30–75 s).** Prefer exact fractions when the options are fractions.
-4. **Check bounds (5 s).** A probability lies in [0, 1]. An expected maximum is
-   at least the mean. A posterior moves towards the evidence. Discard any option
-   that breaks these.
-5. **Commit.** Where the test does not let you come back, do not leave partial work hoping to return. (Where it does allow skipping, module 02 has the skip-and-return plan.) If you are unsure,
-   eliminate what you can and choose the best remaining option.
+**Q2.** Draw two cards from a shuffled deck without putting the first back. What
+is the chance both are aces?
 
-**On guessing:** the guides say wrong answers may be penalised, but this is
-unverified. If they are, a blind guess among five options has an expected score
-of 0.2(+1) + 0.8(−1) = −0.6. Guess only when you can eliminate options first.
-If they are not penalised, always answer. [Standard arithmetic; penalty rule Unverified]
+```answer
+First card an ace: 4/52. Second card an ace, given the first was: 3/51.
+Multiply: 4/52 × 3/51 = 12/2,652 = **1/221**, about 0.45%.
+```
 
-## 5. Traps
+**Q3.** Roll a die. You may keep the number, or roll once more and keep the second
+number whatever it is. What should you do, and what is your average score?
 
-- **Base-rate neglect.** A strong test swamps a rare prior. Count people, not
-  percentages.
-- **"At least one" read as "a specific one."** Use the complement.
-- **Assuming independence.** Multiplying probabilities is only valid when the
-  events are independent. Check before you multiply.
-- **Ignoring the condition.** When you are told something, shrink the set.
-- **Sequence versus count.** "HTHTH" feels more random than "HHHHH", but every
-  specific sequence has the same probability. The count of heads is what varies.
+```answer
+Rolling again is worth 3.5 on average. So keep 4, 5 or 6 (each beats 3.5) and
+reroll 1, 2 or 3.
 
-## 6. Drill plan
+Half the time you keep, averaging 5. Half the time you reroll, averaging 3.5.
+Average score: 0.5 × 5 + 0.5 × 3.5 = **4.25**.
+```
 
-- **Week 1:** section 3 each morning (5 minutes). Then five items in sets of five,
-  90 seconds each, with a phone timer.
-- **Week 2:** mixed sets. Keep the error log. Re-do every miss 48 hours later.
-- **Target:** 80% correct within time before you move on.
+**Q4.** A bag holds one fair coin and one coin with heads on both sides. You pick
+one at random and flip it. It lands heads. What is the chance you picked the
+two-headed coin?
 
-**On this site:** *Any Of Them* drills at least-one reasoning, and *Combinatorics*
-drills counting. Use them for timed reps. The site's generators are seeded, so
-the questions are original.
+```answer
+Picture 4 picks: 2 of the fair coin, 2 of the two-headed coin.
+- Fair coin, heads: 1 of the 2.
+- Two-headed coin, heads: both 2.
 
-## 7. Research notes
+3 heads in total, and 2 of them came from the two-headed coin. Answer: **2/3**.
+```
 
-- The method here is standard probability. The named tools (linearity,
-  complements, natural frequencies, Bayes' theorem) are textbook material. [Standard]
-- The natural-frequency effect on base-rate reasoning is documented in
-  Gigerenzer and Hoffrage (1995). The effect is real but does not appear for every
-  reasoner. [Research]
-- The guide recommends Jane Street's probability playing cards and Zhou's
-  *A Practical Guide to Quantitative Finance Interviews*. Check the current
-  editions before buying. [Unverified as to suitability]
-- The guide's claim that "the first 5–6 cards of clubs and diamonds are suitable
-  for interview prep" is attributed to Jane Street. Check the original before
-  relying on it. [Unverified]
-- The "about 25 minutes, one question per timer" format is candidate-reported.
-  [Unverified]
+**Q5.** A committee of 3 is chosen at random from 7 people, including Ana and Ben.
+What is the chance both Ana and Ben are on it?
 
-## 8. What is not known
+```answer
+Number of possible committees: 7 × 6 × 5 ÷ (3 × 2 × 1) = 35.
+Committees with both Ana and Ben: the third seat goes to one of the other 5, so 5.
+Answer: 5/35 = **1/7**.
+```
 
-- Whether the assessment uses these exact question types.
-- Whether marking is negative.
-- How much time each item gets.
+**Q6.** A bet pays 4 to 1: you win 4 for every 1 you stake. What chance of winning
+makes it a fair bet?
+
+```answer
+Fair means you break even on average. You win 4 with chance p and lose 1 with
+chance 1 − p: 4p − (1 − p) = 0, so p = **1/5**, or 20%.
+
+Shortcut: a bet paying k to 1 is fair at 1/(k + 1).
+```
+
+## Traps
+
+- **"At least one" read as "exactly one".** Use the complement.
+- **Forgetting the base rate.** A good test for a rare condition still gives mostly
+  false alarms. Count people.
+- **Multiplying chances that are linked.** Drawing without putting back changes
+  the second chance (Q2).
+- **Ignoring what you were told.** "Given that" means cross cases out first.
+- **"HTHTH looks more random than HHHHH."** Every exact sequence of five flips has
+  the same chance, 1/32.
+
+## Should you guess?
+
+Some candidates report that wrong answers lose a point. Optiver has not confirmed
+this. If they do, a blind guess among five choices loses points on average
+(0.2 × 1 − 0.8 × 1 = −0.6). Cross out choices first. With two left, a guess
+breaks even on average (0.5 − 0.5 = 0). With three or more left, it loses. If
+wrong answers cost nothing, always answer.
+
+## Worth memorising
+
+- 1/6 ≈ 0.167, 1/8 = 0.125, 1/9 ≈ 0.111, 1/12 ≈ 0.083
+- (5/6)³ ≈ 0.58, (5/6)⁴ ≈ 0.48
+- Two dice, ways to make each total from 2 to 12: 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1
+- (1 − p)ⁿ ≈ e^(−np) when p is small. e^(−1) ≈ 0.37
+
+## Where this comes from
+
+The tools are standard probability. Counting people instead of using percentages
+is from Gigerenzer and Hoffrage (1995). The format notes are candidate reports,
+not Optiver's. Every number on this page is recomputed by a test script in this
+repository (`scripts/verify-practice-docs.ts`).

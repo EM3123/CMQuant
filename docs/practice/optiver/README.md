@@ -1,62 +1,38 @@
-# Optiver practice: lesson modules
+# Quant Assessment
 
-These modules teach the six skills behind the Optiver online-assessment guides
-in the Optiver prep pack. Each one explains a method, works an example, names the
-usual traps, and says what the research actually supports.
+Lessons for the six parts of the Optiver online assessment. Each lesson shows what
+the part looks like, teaches the one idea that makes it fast, works through
+examples step by step, and ends with practice questions you can check yourself.
+The **Games** tab has timed drills for each part.
 
-Read this page first. Most of what is written about these assessments comes
-from third-party prep sites, and some of it is wrong or out of date.
+## The six parts
 
-## Read this first
-
-- **The assessment is proctored and forbids AI tools and outside help.** These
-  modules are for practice beforehand. Do not use them during the test.
-- **Optiver publishes little about the format.** It says it cares how you think,
-  and that exhaustive preparation is not needed. Everything else in the guides
-  (question counts, timings, scoring, penalties) comes from candidate reports
-  or prep sites. Treat those as hypotheses. The invitation and the on-screen
-  instructions on test day are the only authority.
-- **No test questions are reproduced here.** Every example is original, and
-  every worked number tagged [Verified] is recomputed by `scripts/verify-practice-docs.ts`.
-- **Deadline:** the guides give an online-assessment deadline of 10 December
-  2026. Check the date in your own invitation.
-
-## Source grades
-
-Each module labels its claims with one of these.
-
-| Grade | Meaning |
-|---|---|
-| **[Verified]** | Recomputed in `scripts/verify-practice-docs.ts`. |
-| **[Standard]** | Textbook probability, statistics or finance. Correct, but not checked by a script here. |
-| **[Official]** | Stated on an Optiver page. Logistics and general approach only. |
-| **[Research]** | Peer-reviewed or institutional research on people or methods. Read the original before relying on the exact figure. |
-| **[Unverified]** | A candidate report, prep-site claim or replica description. Do not plan around it without checking. |
-
-## The modules
-
-| Module | Skill | Our site's closest game |
+| Part | What you do | Lesson time |
 |---|---|---|
-| [01 Beat The Odds](01-beat-the-odds.md) | Probability tool selection, mental arithmetic | Any Of Them, Combinatorics |
-| [02 NumberLogic](02-numberlogic.md) | Finding the rule in a number sequence | Flash, Approx |
-| [03 Likelihood-List](03-likelihood-list.md) | Ranking outcomes by how likely they are | Any Of Them, Distribution |
-| [04 Intervals](04-intervals.md) | Estimating and setting honest bounds | Approx, Market Size |
-| [05 Order Books](05-orderbooks.md) | Pricing what an order actually fills at, and arbitrage | Order Book |
-| [06 ZAP-N](06-zap-n.md) | General readiness for unfamiliar cognitive games | none (see module) |
+| [Beat The Odds](01-beat-the-odds.md) | Answer probability questions against a timer | 30 min |
+| [NumberLogic](02-numberlogic.md) | Find the next number in a sequence | 25 min |
+| [Likelihood-List](03-likelihood-list.md) | Put outcomes in order, most likely first | 30 min |
+| [Intervals](04-intervals.md) | Give a low and high estimate for an unknown number | 25 min |
+| [Order Books](05-orderbooks.md) | Find trades that lock in a profit | 30 min |
+| [ZAP-N](06-zap-n.md) | Short games of speed, memory and attention | 10 min |
 
-## How to use them
+## If you have two days
 
-1. Read one module, then do its drill.
-2. Keep an error log, grouped by trap. The trap is what you are training.
-3. Re-do missed items 48 hours later, as the guides recommend.
-4. Use the site games for timed reps. They are original and seeded, so you
-   can practise the skill without memorising anything.
+**Day 1.** Beat The Odds, NumberLogic and Likelihood-List. For each one: read the
+lesson, do the practice questions without peeking, then play its games for ten
+minutes. Write down every question you got wrong and *why*.
 
-## What is still unknown
+**Day 2.** Intervals and Order Books, the same way. Then redo yesterday's misses
+without looking at the answers. Read the ZAP-N checklist. Get a full night's sleep.
 
-- The exact format, number of items and timing of the assessment.
-- Whether wrong answers are penalised. The guides disagree.
-- How the ZAP-N games are scored.
-- How much each section weighs.
+## Before you start
 
-Plan for both speed and accuracy, and do not plan around rumours.
+- **The real test is proctored and allows no outside help.** Use this section to
+  practise beforehand, never during the test.
+- **The format is not public.** Question counts, timings and scoring come from
+  candidate reports and prep sites, and they disagree. The instructions on screen
+  on the day are what counts. Read them fully, especially the scoring rule.
+- **Every question here is original.** None is copied from the real test, and every
+  worked number is recomputed by a test script in this repository
+  (`scripts/verify-practice-docs.ts`).
+- **Check your deadline** in your own invitation.

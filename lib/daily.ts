@@ -69,6 +69,26 @@ export const DAILY_ROTATION: DailyGame[] = [
     blurb: "The chance that at least one of them happens.",
   },
   {
+    name: "Next Term",
+    path: "/g/next-term",
+    blurb: "Find the rule in a number sequence and give the next term.",
+  },
+  {
+    name: "Quick Odds",
+    path: "/g/quick-odds",
+    blurb: "Mixed probability questions: dice, cards, coins and conditionals.",
+  },
+  {
+    name: "Rank It",
+    path: "/g/rank-it",
+    blurb: "Put four outcomes in order, most likely first.",
+  },
+  {
+    name: "80 In 8",
+    path: "/g/80-in-8",
+    blurb: "Eighty mental-arithmetic questions in eight minutes.",
+  },
+  {
     name: "Order Book",
     path: "/g/order-book",
     blurb: "What a market order pays as it walks the book.",

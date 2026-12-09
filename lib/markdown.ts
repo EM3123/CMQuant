@@ -1,6 +1,7 @@
 // A small markdown reader for the study modules. It covers the subset those files
 // use: headings, paragraphs, bullet and numbered lists, blockquotes, pipe tables,
-// horizontal rules, fenced code, and inline bold, italic, code and links.
+// horizontal rules, fenced code, and inline bold, italic, code and links. A fence
+// whose info string is `answer` becomes a hidden answer the reader can reveal.
 //
 // It returns plain data. The page renders that data as React elements, so the text
 // of a document never becomes raw HTML in the browser. Links are limited to http,
@@ -14,7 +15,8 @@ export type Block =
   | { t: "quote"; text: string }
   | { t: "table"; head: string[]; rows: string[][] }
   | { t: "hr" }
-  | { t: "code"; text: string };
+  | { t: "code"; text: string }
+  | { t: "answer"; blocks: Block[] };
 
 const splitRow = (line: string): string[] =>
   line
@@ -41,11 +43,14 @@ export function parseMarkdown(src: string): Block[] {
     }
 
     if (line.startsWith("```")) {
+      const info = line.slice(3).trim();
       const body: string[] = [];
       i++;
       while (i < lines.length && !lines[i].startsWith("```")) body.push(lines[i++]);
       i++; // closing fence
-      out.push({ t: "code", text: body.join("\n") });
+      // A fence marked `answer` holds markdown that stays hidden until the reader opens it.
+      if (info === "answer") out.push({ t: "answer", blocks: parseMarkdown(body.join("\n")) });
+      else out.push({ t: "code", text: body.join("\n") });
       continue;
     }
 

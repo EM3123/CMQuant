@@ -45,6 +45,12 @@ export type ChoiceGame<Q> = {
   challengePath: string;
   roundMs: number;
   wrongPenaltyMs: number;
+  /**
+   * Optional. A timed run ends after this many questions even if the clock has
+   * time left - for a test with a fixed paper, such as eighty questions in
+   * eight minutes. Endless runs ignore it.
+   */
+  maxQuestions?: number;
   questionAt(seed: string, index: number): Q;
   optionCount(question: Q): number;
   validate(question: Q, chosen: number): boolean;
@@ -68,6 +74,8 @@ export type ChoiceGame<Q> = {
     blurb: string;
     startLabel: string;
     hint: string;
+    /** What the timed mode is called on the toggle. Defaults to "60 seconds". */
+    timedLabel?: string;
     /** Optional explainer, offered before the round rather than after. */
     learnHref?: string;
     /** Optional flourish above the title, e.g. a hand of cards. */
@@ -221,7 +229,8 @@ function makeReducer<Q>(game: ChoiceGame<Q>) {
         };
 
         if (endless) return lives <= 0 ? { ...next, phase: "done" } : next;
-        return endsAt <= action.now ? { ...next, phase: "done" } : next;
+        const paperDone = game.maxQuestions !== undefined && next.index >= game.maxQuestions;
+        return endsAt <= action.now || paperDone ? { ...next, phase: "done" } : next;
       }
 
       case "timeout": {
@@ -435,7 +444,7 @@ export function ChoiceRun<Q>({ game }: { game: ChoiceGame<Q> }) {
                     : "text-secondary hover:text-primary"
                 }`}
               >
-                {m === "timed" ? "60 seconds" : "Endless"}
+                {m === "timed" ? game.intro.timedLabel ?? "60 seconds" : "Endless"}
               </button>
             ))}
           </div>
@@ -490,7 +499,7 @@ export function ChoiceRun<Q>({ game }: { game: ChoiceGame<Q> }) {
         remainingMs={endless ? Math.max(0, run.questionEndsAt - now) : remaining}
         totalMs={endless ? windowMs(run.index) : game.roundMs}
         penalty={
-          run.feedback && !run.feedback.ok
+          run.feedback && !run.feedback.ok && game.wrongPenaltyMs > 0
             ? { id: run.feedback.id, label: `−${Math.round(game.wrongPenaltyMs / 1000)}s` }
             : null
         }
@@ -499,7 +508,13 @@ export function ChoiceRun<Q>({ game }: { game: ChoiceGame<Q> }) {
             label: "Diff",
             value: `d${String(question ? game.difficultyOf(question) : 1).padStart(2, "0")}`,
           },
-          { label: "Q", value: String(run.index + 1) },
+          {
+            label: "Q",
+            value:
+              !endless && game.maxQuestions
+                ? `${run.index + 1}/${game.maxQuestions}`
+                : String(run.index + 1),
+          },
           ...(endless
             ? [
                 {

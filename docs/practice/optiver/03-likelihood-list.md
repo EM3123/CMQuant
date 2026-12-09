@@ -1,149 +1,174 @@
-# 03 Likelihood-List
+# Likelihood-List
 
-**In plain words:** you are given a scenario with several outcomes and must put
-them in order from most to least likely. You do not need exact numbers for most
-of them. Logic settles many pairs for free, and rough numbers settle most of the
-rest.
+> You get a short scenario and a few possible outcomes. You put the outcomes in
+> order, most likely first. You rarely need exact numbers: plain logic settles many
+> pairs, and rough counts settle most of the rest.
 
-**What it trains:** spotting logical relationships between outcomes, estimating
-probabilities roughly, and avoiding the common reasoning traps.
+## What you will see
 
-**Prerequisites:** the complement rule (P(not A) = 1 − P(A)); fractions; the
-binomial idea that more trials spread results out.
+Candidates and prep sites describe about 15 scenarios in 22 to 25 minutes, so
+roughly 90 seconds each. Some outcomes can be exactly tied. Optiver has not
+published the format, so check how the test asks you to enter ties.
 
-## 1. The procedure, in order
+A question in this style (made up for practice):
 
-Aim for about 90 seconds per question.
+> Two dice are rolled. Rank these from most to least likely:
+> (a) the total is 7 (b) the total is 2 (c) a double (d) the total is at least 4
 
-1. **Read all outcomes first (5 s).** Note which ones are related.
-2. **Rank by logic first (15 s).** This costs nothing:
-   - **Subset rule.** If A can happen only when B happens, then P(A) ≤ P(B).
-     "A and B" is never more likely than A alone. "A or B" is never less likely
-     than A alone. [Standard]
-   - **Complement rule.** P(not A) = 1 − P(A). An outcome and its complement
-     sit on opposite sides of one half. [Standard]
-   - **Symmetry.** Outcomes that differ only by a relabelling are equally likely,
-     such as red against black, or first draw against last. [Standard]
-3. **Anchor the rest with rough numbers (40 s).** Put each outcome in a bucket:
-   about one half, about one quarter, about one in ten, about one in a hundred,
-   or near zero.
-4. **Calculate exactly only for close pairs (20 s).** If two estimates differ by
-   less than about 20%, count exactly or compare ratios.
-5. **Check for traps (5 s).** Section 3 lists them.
+Count the ways out of 36:
 
-## 2. Worked examples
+- (a) total 7: 6 ways. (b) total 2: 1 way. (c) doubles: 6 ways.
+- (d) at least 4: everything except totals of 2 and 3, so 36 − 3 = 33 ways.
 
-### Example A: the subset rule settles a pair for free [Standard]
+Answer: **d, then a and c tied, then b**.
 
-Outcomes: "a red card" and "a red ace".
+## The idea
 
-Every red ace is a red card, so the second outcome is a subset of the first.
-So "a red card" is at least as likely as "a red ace", with no arithmetic at all.
+Work in three steps, cheapest first.
 
-### Example B: the birthday problem [Verified]
+1. **Logic (free).** Look for outcomes that sit inside others.
+   - If A can only happen when B happens, A is less likely (or equally likely).
+     "A red ace" is never more likely than "a red card".
+   - "A and B" is never more likely than A alone. "A or B" is never less likely
+     than A alone.
+   - "Not A" is 1 minus A. If A is more likely than half, "not A" is less.
+   - Outcomes that are the same apart from a label are equally likely: red versus
+     black, first card versus last card.
+2. **Rough buckets.** For what is left, guess roughly: about a half, about a
+   quarter, about one in ten, about one in a hundred, or nearly zero.
+3. **Count exactly only for close pairs.** If two guesses are within about 20% of
+   each other, count properly.
 
-With 23 people in a room, the chance that at least two share a birthday is
-about **50.7%**, computed as 1 − (365 × 364 × … × 343)/365²³ over 23 factors.
+## Worked examples
 
-The trap is comparing this with the chance that someone shares *your* birthday.
-With 22 other people, the chance that one of them matches you is about **5.9%**.
-The pair count explains the gap: 23 people make 253 pairs, but only 22 of
-those pairs involve you.
+### 1. Someone shares a birthday, or someone shares *yours*
 
-### Example C: drawing without replacement [Verified]
+*23 people are in a room, and you are one of them. Which is more likely: (a) two of them share a birthday,
+or (b) someone shares your birthday?*
 
-A deck of 52 cards has 26 red. You draw one red card and do not return it. The
-chance the next card is red is 25/51, which is **0.490**, slightly below one half.
+- (a) is about **51%**. With 23 people there are 253 different pairs, and each pair
+  is a chance for a match.
+- (b) is about **6%**. Only the 22 pairs that include you count.
 
-Removing a card changes the next draw. Multiplying as if the draws were
-independent is the usual error.
+The words sound almost the same. The chances are not close.
 
-### Example D: best-of-three [Verified]
+### 2. Best of three favours the stronger player
 
-A player wins any single game with probability 0.6. To win a best-of-three
-series, they must win two games before losing two. The chance is
+*A player wins each game with chance 0.6. Rank: (a) wins one game, (b) wins a
+best-of-three.*
 
-0.6 × 0.6 + 2 × 0.6 × 0.6 × 0.4 = **0.648**.
+To win best-of-three: win the first two (0.6 × 0.6 = 0.36), or win two of the
+first three with one loss in the first two (2 × 0.6 × 0.4 × 0.6 = 0.288).
+Total **0.648**.
 
-The series amplifies the favourite. A 60% player wins the series 65% of the time.
+So **b is more likely than a**. A longer series gives the stronger player more
+room to show it.
 
-### Example E: the chance of at least one rare event [Verified]
+### 3. More coin flips, less chance of an exact split
 
-If each trial has a small chance *p*, the chance of at least one success in *n*
-trials is about 1 − e^(−np). When np = 1 this is about 63%.
+*Toss a coin 100 times. How likely is exactly 50 heads?*
 
-Other values that are worth knowing (all checked):
-- (5/6)³ ≈ **0.579**
-- (5/6)⁴ ≈ **0.482**
-- 0.9¹⁰ ≈ **0.349**
+Only about **8%**. Results near 50 are common, but any single exact count is
+unlikely. 60 or more heads happens about **3%** of the time.
 
-### Example F: the binomial spread [Verified]
+## Try these
 
-Toss a fair coin 100 times. The expected number of heads is 50, with standard
-deviation 5. The exact chance of exactly 50 heads is about **8.0%**. The chance
-of 60 or more is about **2.8%**, roughly two standard deviations above.
+About 90 seconds each.
 
-This is the sense in which "small samples look more extreme than you expect":
-the spread of the proportion shrinks like 1/√n, although the spread of the count grows like √n, and the proportion never becomes exact.
+**Q1.** Flip a coin 4 times. Rank: (a) exactly 2 heads (b) at least 1 head
+(c) all four the same (d) exactly H, T, H, T in that order.
 
-### Example G: Bayes in odds form [Verified]
+```answer
+Out of 16 equally likely sequences:
+- (a) 6 sequences have exactly 2 heads.
+- (b) 15 sequences (all but TTTT).
+- (c) 2 sequences (HHHH and TTTT).
+- (d) 1 sequence.
 
-Prior odds of 1:99 (a 1% chance). A test with a likelihood ratio of 10 multiplies
-the odds to 10:99. The new probability is 10/109, about **9.2%**.
+Answer: **b, a, c, d**.
+```
 
-Do the odds step, then convert back. It is faster than the full formula.
+**Q2.** Draw one card. Rank: (a) a heart (b) a king (c) the king of hearts
+(d) a heart or a king.
 
-## 3. The traps
+```answer
+Logic first: (c) is inside both (a) and (b), so it is last. (d) contains (a), so
+it beats (a).
+
+Counts out of 52: heart 13, king 4, king of hearts 1, heart or king 13 + 4 − 1 = 16.
+
+Answer: **d, a, b, c**.
+```
+
+**Q3.** Roll a die three times. Rank: (a) at least one six (b) no sixes
+(c) all three the same (d) all three different.
+
+```answer
+Out of 6 × 6 × 6 = 216 outcomes:
+- (b) no sixes: 5 × 5 × 5 = 125.
+- (a) at least one six: 216 − 125 = 91.
+- (c) all the same: 6.
+- (d) all different: 6 × 5 × 4 = 120.
+
+Answer: **b, d, a, c**. The close pair is b against d (125 against 120), which is
+why it was worth counting.
+```
+
+**Q4.** A team wins each game with chance 0.6. Rank: (a) wins a single game
+(b) wins a best-of-three (c) wins a best-of-five (d) wins both of two games.
+
+```answer
+- (d) both of two: 0.6 × 0.6 = 0.36.
+- (a) one game: 0.6.
+- (b) best-of-three: 0.648 (worked example 2).
+- (c) best-of-five: about 0.683. Longer series favour the stronger team even more.
+
+Answer: **c, b, a, d**.
+```
+
+**Q5.** Two dice. Rank: (a) the total is 7 (b) the total is 6 or 8 (c) both dice
+show an even number (d) at least one six.
+
+```answer
+Out of 36:
+- (a) total 7: 6.
+- (b) total 6 or 8: 5 + 5 = 10.
+- (c) both even: 3 × 3 = 9.
+- (d) at least one six: 36 − 25 = 11.
+
+Answer: **d, b, c, a**. Three of these are within two of each other, so counting
+was the only safe route.
+```
+
+**Q6.** Sam is careful, quiet and loves numbers. Rank: (a) Sam is an accountant
+(b) Sam is an accountant who plays chess (c) Sam plays chess.
+
+```answer
+Logic settles part of it: (b) is inside both (a) and (c), so (b) is last.
+
+The description makes "accountant who plays chess" *feel* likely. It never beats
+either part on its own. Ranking (a) against (c) needs numbers you are not given.
+```
+
+## Traps
 
 | Trap | What goes wrong | Fix |
 |---|---|---|
-| **Conjunction** | A detailed story feels more likely than the one fact inside it. | Every extra detail multiplies by a number ≤ 1. |
-| **Base rate neglect** | A strong test result outweighs a rare prior. | Count people out of a large group. |
-| **Gambler's fallacy** | You expect independent trials to correct a streak. | Independent trials have no memory. |
-| **Small-sample extremes** | You expect a 10-toss run to look like the population. | Spread scales like 1/√n. |
-| **Someone versus you** | "Someone shares a birthday" is confused with "someone shares yours". | Count pairs against matches. |
-| **Assuming independence** | You multiply events that are linked. | Use P(A and B) = P(A) × P(B given A). |
-| **Ignoring the condition** | You keep the original sample space after new information. | Shrink the set, then count again. |
+| **A detailed story** | "Accountant who plays chess" feels more likely than "plays chess". | Every extra detail can only lower the chance. |
+| **Rare things with a good test** | A strong clue swamps how rare the thing is. | Count people out of a big group. |
+| **"It's due"** | After five reds, black feels due. | Independent spins have no memory. |
+| **Someone versus you** | "Someone shares a birthday" read as "someone shares mine". | Count pairs, not people. |
+| **Draws without putting back** | Treating the second card as if the first were returned. | After one red card, the next is red 25 times in 51. |
 
-**Sequence versus count.** "HTHTH" feels more random than "HHHHH", but every exact
-sequence of five tosses has probability 1/32. Only counts ("3 heads") add up
-many sequences. [Standard]
+## Pacing
 
-## 4. Pacing and triage
+- Do the logic step first on every question. It often settles half the order.
+- Get the top and bottom right first. They are usually the clearest.
+- At about 2 minutes, commit to your best order and move on.
 
-- **Budget:** about 90 seconds per question. Hold back a little for the end.
-- **Quick wins first.** Items with a clear subset or complement structure should
-  take under a minute. Bank that time.
-- **Hard stop at about 2 minutes.** Commit to your best ordering. Get the
-  extremes right first, the most likely and least likely outcomes, because those
-  are usually the most robust.
-- **Ties.** Ties may exist. Check how the portal handles them. Do not assume.
-  [Unverified]
+## Where this comes from
 
-The guides suggest 90 seconds and about fifteen questions in roughly 22 to 25
-minutes. This is candidate-reported. [Unverified]
-
-## 5. Drill plan
-
-- Work through sets of four or five untimed first, then timed at 90 seconds.
-- For every mistake, write down the trap from section 3 that caused it.
-- Re-do each mistake after 48 hours, as the README suggests, and again a week later, without looking.
-
-**On this site:** *Any Of Them* covers "at least one" and independence, and
-*Distribution* covers reading spread. Both give timed reps.
-
-## 6. Research notes
-
-- The trap list draws on well-known experiments. Tversky and Kahneman (1971,
-  1974, 1983) on representativeness, the law of small numbers and the conjunction
-  effect. Gigerenzer and Hoffrage (1995) on natural frequencies. [Research]
-- In the original Linda problem about 85% of participants ranked the conjunction above one of its parts. The rate is much lower when the question is asked in frequencies (Fiedler, 1988).
-  [Research; check the original]
-- The guide's claim that a 60% favourite wins a best-of-three 65% of the time is
-  verified above. [Verified]
-
-## 7. What is not known
-
-- Whether ties are allowed, and how they score.
-- The real item count and timing.
-- Whether the scenarios match these types.
+The traps are classic results in probability and psychology: Tversky and Kahneman
+on the conjunction effect, Gigerenzer and Hoffrage (1995) on counting people. The
+format notes are candidate reports, not Optiver's. Every number on this page is
+recomputed by a test script in this repository (`scripts/verify-practice-docs.ts`).

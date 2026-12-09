@@ -23,6 +23,10 @@ export const GAME_IDS = {
   "Cap Rate": "cap-rate",
   "Any Of Them": "any-of-them",
   "Order Book": "order-book",
+  "Next Term": "next-term",
+  "Quick Odds": "quick-odds",
+  "Rank It": "rank-it",
+  "80 In 8": "80-in-8",
 } as const;
 
 export type GameId = (typeof GAME_IDS)[keyof typeof GAME_IDS];

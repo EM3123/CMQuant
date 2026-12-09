@@ -83,6 +83,20 @@ function Block({ b }: { b: Block }): ReactNode {
       </blockquote>
     );
   if (b.t === "hr") return <hr className="border-hairline" />;
+  if (b.t === "answer")
+    return (
+      <details className="group border border-hairline">
+        <summary className="cursor-pointer select-none px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-secondary transition-colors hover:text-primary">
+          <span className="group-open:hidden">Show answer</span>
+          <span className="hidden group-open:inline">Hide answer</span>
+        </summary>
+        <div className="space-y-4 border-t border-hairline px-3 py-3">
+          {b.blocks.map((inner, i) => (
+            <Block key={i} b={inner} />
+          ))}
+        </div>
+      </details>
+    );
   if (b.t === "code")
     return (
       <pre className="overflow-x-auto border border-hairline bg-surface-sunken p-4 text-[12px] leading-relaxed text-primary">
