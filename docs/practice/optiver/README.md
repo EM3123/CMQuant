@@ -1,7 +1,7 @@
 # Optiver practice: lesson modules
 
 These modules teach the six skills behind the Optiver online-assessment guides
-in `Optiver-Prep-All`. Each one explains a method, works an example, names the
+in the Optiver prep pack. Each one explains a method, works an example, names the
 usual traps, and says what the research actually supports.
 
 Read this page first. Most of what is written about these assessments comes
