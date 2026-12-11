@@ -4,14 +4,9 @@
 > rule. You win by checking for the common rules in a fixed order, so you are
 > never staring at a list wondering where to start.
 
-## What you will see
+## A sample sequence
 
-Prep sites describe about 26 sequences on one shared 25-minute clock: just under a
-minute each. Each sequence has five answer choices. You can skip and come back. No
-calculator. One site reports +1 for right, −1 for wrong and 0 for skipped. Optiver
-has not confirmed any of this, so read the instructions on the day.
-
-A sequence in this style (made up for practice):
+A sequence of the kind this lesson trains (made up for practice):
 
 > 4, 7, 12, 19, 28, ?
 
@@ -36,7 +31,7 @@ always the answer.
 6. **Built from the two before?** Add them (1, 1, 2, 3, 5, 8…) or multiply them
    (2, 3, 6, 18…).
 7. **Mixed step?** Something like "double, then add 1".
-8. **Still stuck after about 45 seconds? Skip.** Come back at the end.
+8. **Still stuck once your time budget is spent? Skip.** Come back at the end.
 
 Always check your rule against *every* number shown, not just the first three.
 
@@ -70,7 +65,7 @@ is the two before it multiplied. Next: 18 × 108 = **1,944**.
 
 ## Try these
 
-About 45 seconds each.
+Work to a fixed time budget per sequence.
 
 **Q1.** 5, 11, 23, 47, 95, ?
 
@@ -133,7 +128,7 @@ Estimate: 47 × 38 = 47 × 40 − 47 × 2 = 1,880 − 94 = **1,786 (B)**.
 
 ## Pacing and guessing
 
-- **First pass:** answer everything you can in about 45 seconds. Skip the rest.
+- **First pass:** answer everything you can within your time budget. Skip the rest.
 - **Second pass:** return to the skipped ones.
 - **Guessing:** if wrong answers cost a point, a blind guess among five loses on
   average. Cross out choices first. With two left, a guess breaks even; with
@@ -150,7 +145,6 @@ Estimate: 47 × 38 = 47 × 40 − 47 × 2 = 1,880 − 94 = **1,786 (B)**.
 
 ## Where this comes from
 
-The rule families are standard in aptitude tests. The format notes come from prep
-sites that describe the test second-hand, not from Optiver. Every number on this
+The rule families are standard in aptitude tests. Every number on this
 page is recomputed by a test script in this repository
 (`scripts/verify-practice-docs.ts`).

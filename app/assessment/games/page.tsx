@@ -42,6 +42,12 @@ const GROUPS: { part: string; lesson: string; note?: string; games: Game[] }[] =
         why: "Find the rule in a sequence and give the next number: eight rule families",
         length: "3 min",
       },
+      {
+        name: "80 In 8",
+        href: "/g/80-in-8",
+        why: "Arithmetic speed: eighty questions in eight minutes on whole numbers, decimals, fractions, percentages",
+        length: "8 min",
+      },
       { name: "Flash", href: "/g/flash", why: "Fast mental arithmetic with no calculator" },
       { name: "Equalize", href: "/g/equalize", why: "Comparing two expressions without working both out" },
     ],

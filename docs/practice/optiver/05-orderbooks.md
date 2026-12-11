@@ -4,12 +4,10 @@
 > profit. Almost every question comes down to one rule: **you buy at the ask and
 > sell at the bid**, and only so much is available at each price.
 
-## What you will see
+## Read the rules first
 
-The format is not public. Reports describe screens of related instruments, each
-with bids, asks and sizes, and a short time (about 15 minutes in total) to find and
-size the profitable trades. Read the rules on screen first: fees, whether partial
-fills count, and whether a combined product can be swapped for its parts.
+Read the rules on screen before you start: fees, whether partial fills count,
+and whether a combined product can be swapped for its parts.
 
 ## The words you need
 
@@ -65,7 +63,7 @@ For any product made of parts:
 
 ## Try these
 
-About 90 seconds each.
+Work to a fixed time budget per question.
 
 **Q1.** Buyers are bidding 99 for 10, 98 for 15 and 97 for 25. You sell 20. What do
 you receive in total, and on average?
@@ -154,6 +152,5 @@ and at expiry you always end up selling the share for 95. **Profit 1.**
 ## Where this comes from
 
 This is standard market mechanics; Harris, *Trading and Exchanges* (2003), covers it
-in depth, and Hull covers the call-and-put relationship. The format notes are
-candidate reports, not Optiver's. Every number on this page is recomputed by a test
+in depth, and Hull covers the call-and-put relationship. Every number on this page is recomputed by a test
 script in this repository (`scripts/verify-practice-docs.ts`).

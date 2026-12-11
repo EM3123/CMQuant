@@ -4,13 +4,9 @@
 > order, most likely first. You rarely need exact numbers: plain logic settles many
 > pairs, and rough counts settle most of the rest.
 
-## What you will see
+## A sample question
 
-Candidates and prep sites describe about 15 scenarios in 22 to 25 minutes, so
-roughly 90 seconds each. Some outcomes can be exactly tied. Optiver has not
-published the format, so check how the test asks you to enter ties.
-
-A question in this style (made up for practice):
+A question of the kind this lesson trains (made up for practice):
 
 > Two dice are rolled. Rank these from most to least likely:
 > (a) the total is 7 (b) the total is 2 (c) a double (d) the total is at least 4
@@ -73,7 +69,7 @@ unlikely. 60 or more heads happens about **3%** of the time.
 
 ## Try these
 
-About 90 seconds each.
+Work to a fixed time budget per scenario.
 
 **Q1.** Flip a coin 4 times. Rank: (a) exactly 2 heads (b) at least 1 head
 (c) all four the same (d) exactly H, T, H, T in that order.
@@ -169,6 +165,5 @@ either part on its own. Ranking (a) against (c) needs numbers you are not given.
 ## Where this comes from
 
 The traps are classic results in probability and psychology: Tversky and Kahneman
-on the conjunction effect, Gigerenzer and Hoffrage (1995) on counting people. The
-format notes are candidate reports, not Optiver's. Every number on this page is
+on the conjunction effect, Gigerenzer and Hoffrage (1995) on counting people. Every number on this page is
 recomputed by a test script in this repository (`scripts/verify-practice-docs.ts`).

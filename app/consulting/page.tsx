@@ -80,16 +80,6 @@ const LABS = [
     name: "Market-making practice",
     skill: "Probability and order-book arithmetic, original items",
   },
-  {
-    href: "/assessment",
-    name: "Quant Assessment",
-    skill: "Study modules for the Optiver set: probability, sequences, intervals, order books",
-  },
-  {
-    href: "/g/80-in-8",
-    name: "80 In 8",
-    skill: "Arithmetic sprint: eighty questions in eight minutes, no calculator",
-  },
 ];
 
 export default function ConsultingPage() {

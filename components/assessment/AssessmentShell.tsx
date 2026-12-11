@@ -22,11 +22,11 @@ export function AssessmentShell({ active, children }: { active: string; children
       <header className="flex shrink-0 items-center justify-between gap-3 border-b border-hairline-strong px-3 py-2">
         <div className="flex items-baseline gap-4">
           <Wordmark />
-          <Label className="max-sm:hidden">Consulting / Quant Assessment</Label>
+          <Label className="max-sm:hidden">Quant Assessment</Label>
         </div>
         <div className="flex items-center gap-5 whitespace-nowrap text-[10px] uppercase tracking-[0.18em] text-secondary">
-          <Link href="/consulting" className="transition-colors hover:text-primary">
-            Consulting
+          <Link href="/" className="transition-colors hover:text-primary">
+            Home
           </Link>
         </div>
       </header>

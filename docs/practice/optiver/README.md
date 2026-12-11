@@ -1,7 +1,6 @@
 # Quant Assessment
 
-Lessons for the six parts of the Optiver online assessment. Each lesson shows what
-the part looks like, teaches the one idea that makes it fast, works through
+Lessons for the six parts of the Optiver online assessment. Each lesson explains the one idea that makes its kind of question fast, works through
 examples step by step, and ends with practice questions you can check yourself.
 The **Games** tab has timed drills for each part.
 
@@ -29,9 +28,8 @@ without looking at the answers. Read the ZAP-N checklist. Get a full night's sle
 
 - **The real test is proctored and allows no outside help.** Use this section to
   practise beforehand, never during the test.
-- **The format is not public.** Question counts, timings and scoring come from
-  candidate reports and prep sites, and they disagree. The instructions on screen
-  on the day are what counts. Read them fully, especially the scoring rule.
+- **The format is not described here.** The instructions on screen on the day are
+  what counts. Read them fully, including any scoring rule.
 - **Every question here is original.** None is copied from the real test, and every
   worked number is recomputed by a test script in this repository
   (`scripts/verify-practice-docs.ts`).

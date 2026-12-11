@@ -1,16 +1,12 @@
 # Beat The Odds
 
-> A timed probability quiz. Each question has a handful of answer choices and its
-> own short timer. No calculator. You win by spotting what *kind* of question it
-> is in a few seconds, because each kind has a shortcut.
+> Probability questions, worked against the clock. No calculator. You win by
+> spotting what *kind* of question it is in a few seconds, because each kind has
+> a shortcut.
 
-## What you will see
+## A sample question
 
-Candidates describe about 25 minutes of multiple-choice probability questions,
-each with its own timer. Optiver has not published the format, so treat that as
-a rough guide and follow the instructions on the day.
-
-A question in this style (made up for practice):
+A question of the kind this lesson trains (made up for practice):
 
 > Two fair dice are rolled. What is the chance the total is 10 or more?
 > A) 1/12 B) 1/9 C) 1/6 D) 1/4 E) 5/18
@@ -86,7 +82,7 @@ The last face is the slow one: 6 rolls on its own.
 
 ## Try these
 
-Give yourself about 60 seconds each before you open the answer.
+Give yourself a fixed time budget for each before you open the answer.
 
 **Q1.** Roll a die four times. What is the chance of at least one six?
 
@@ -158,9 +154,9 @@ Shortcut: a bet paying k to 1 is fair at 1/(k + 1).
 
 ## Should you guess?
 
-Some candidates report that wrong answers lose a point. Optiver has not confirmed
-this. If they do, a blind guess among five choices loses points on average
-(0.2 × 1 − 0.8 × 1 = −0.6). Cross out choices first. With two left, a guess
+Whether a wrong answer costs anything is part of the rules on the day. If it
+does, a blind guess among five choices loses points on average (if a wrong answer
+cost 1 point: 0.2 × 1 − 0.8 × 1 = −0.6). Cross out choices first. With two left, a guess
 breaks even on average (0.5 − 0.5 = 0). With three or more left, it loses. If
 wrong answers cost nothing, always answer.
 
@@ -174,6 +170,5 @@ wrong answers cost nothing, always answer.
 ## Where this comes from
 
 The tools are standard probability. Counting people instead of using percentages
-is from Gigerenzer and Hoffrage (1995). The format notes are candidate reports,
-not Optiver's. Every number on this page is recomputed by a test script in this
+is from Gigerenzer and Hoffrage (1995). Every number on this page is recomputed by a test script in this
 repository (`scripts/verify-practice-docs.ts`).

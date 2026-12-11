@@ -1,18 +1,8 @@
 # ZAP-N
 
-> A set of short brain-teaser games: reaction speed, attention, memory, switching
-> between rules, and quick risk decisions. The games are not public, so nobody can
-> teach you their tricks. What you can do is arrive sharp and learn each game's
-> rules fast.
-
-## What you will see
-
-Prep sites describe a run of short mini-games. Reports vary from three games to
-nine, depending on role, office and year. How they are scored, and how much they
-count, is not public. Any "cut-off score" you read online is a rumour.
-
-What Optiver itself says: the assessment is timed, and once you start an attempt you
-cannot retake it for 8 months. **Treat your first attempt as your only one.**
+> Short brain-teaser tasks: reaction speed, attention, memory, switching between
+> rules, and quick risk decisions. Nobody can teach you the exact tasks, so arrive
+> sharp and learn each task's rules fast.
 
 ## What the games are likely testing
 
@@ -71,13 +61,10 @@ weak.
 ## Play it straight
 
 The test is proctored. Play alone, with no second device, no other person and no
-tools. Besides being the rule, a flagged attempt can end your application, and you
-cannot retake for 8 months.
+tools. Besides being the rule, a flagged attempt can end your application, .
 
 ## Where this comes from
 
-The official points (timed, no retake for 8 months) are from Optiver's recruitment
-pages as reported in the prep pack; the URLs were not re-checked here. The game
-types are from prep-site reports. Sleep and attention: Lim and Dinges (2010).
+The task types are from prep-site reports. Sleep and attention: Lim and Dinges (2010).
 Practice effects on cognitive tests: Hausknecht and colleagues (2007). Weak transfer
 from brain training: Simons and colleagues (2016).

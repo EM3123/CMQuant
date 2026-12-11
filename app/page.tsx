@@ -146,7 +146,7 @@ const GAMES = [
     skill: "Find the rule in a number sequence and give the next term",
     href: "/g/next-term",
     storageKey: "cmquant:nextterm:best",
-    wing: "Consulting",
+    wing: "Quant",
   },
   {
     id: "ODD",
@@ -154,7 +154,7 @@ const GAMES = [
     skill: "Mixed probability: dice, cards, coins, conditionals, best-of series",
     href: "/g/quick-odds",
     storageKey: "cmquant:quickodds:best",
-    wing: "Consulting",
+    wing: "Quant",
   },
   {
     id: "RNK",
@@ -162,7 +162,7 @@ const GAMES = [
     skill: "Put four outcomes in order from most likely to least likely",
     href: "/g/rank-it",
     storageKey: "cmquant:rankit:best",
-    wing: "Consulting",
+    wing: "Quant",
   },
   {
     id: "808",
@@ -170,7 +170,7 @@ const GAMES = [
     skill: "Eighty mental-arithmetic questions in eight minutes, no calculator",
     href: "/g/80-in-8",
     storageKey: "cmquant:80in8:best",
-    wing: "Consulting",
+    wing: "Quant",
   },
   {
     id: "ANY",
@@ -196,6 +196,7 @@ const GAMES = [
 const COMP_COUNT = GAMES.filter((g) => g.wing === "Comp").length;
 const POKER_COUNT = GAMES.filter((g) => g.wing === "Poker Lab").length;
 const CASE_COUNT = GAMES.filter((g) => g.wing === "Consulting").length;
+const QUANT_COUNT = GAMES.filter((g) => g.wing === "Quant").length;
 
 export default function Home() {
   return (
@@ -215,6 +216,9 @@ export default function Home() {
           <Link href="/poker" className="transition-colors hover:text-primary">
             <span className="sm:hidden">Poker</span>
             <span className="max-sm:hidden">Poker Lab</span>
+          </Link>
+          <Link href="/assessment" className="transition-colors hover:text-primary">
+            Quant
           </Link>
           <Link href="/consulting" className="transition-colors hover:text-primary">
             <span className="sm:hidden">Case</span>
@@ -287,7 +291,8 @@ export default function Home() {
             {COMP_COUNT} in Comp for arithmetic and recall. {POKER_COUNT} in Poker
             Lab, where the same probability is attached to a decision.{" "}
             {CASE_COUNT} in Consulting, where the question is too big to answer
-            until you break it up.
+            until you break it up. {QUANT_COUNT} in Quant, drilling the question
+            formats of the Optiver online assessment.
           </p>
 
           <div className="mt-10 text-xs">

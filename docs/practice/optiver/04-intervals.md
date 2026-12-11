@@ -5,14 +5,9 @@
 > as wide as you are actually unsure. Too narrow and you miss. Too wide and you
 > score little.
 
-## What you will see
+## A sample question
 
-Prep sites disagree: some say 15 to 18 questions at about 60 seconds each, one says
-4 questions at 45 seconds. Optiver has not published the format. **The scoring rule
-on screen is the most important thing to read on the day**, because it decides how
-wide you should go (see "How wide?" below).
-
-A question in this style (made up for practice):
+A question of the kind this lesson trains (made up for practice):
 
 > How many litres of water fill a pool 10 m long and 5 m wide, if the depth is
 > somewhere between 1.5 m and 2.5 m? Give a low and a high value.
@@ -39,31 +34,10 @@ guess × f. A range of "÷1.3 to ×1.3" around 1,000 is about 770 to 1,300.
 
 ## How wide?
 
-That depends on the scoring rule.
-
-**If the score rewards narrow ranges.** One reported rule is: if the answer is
-inside, you score low ÷ high; if not, you score 0. A tighter range scores more but
-misses more often. Under that rule, the best ranges are:
-
-| How sure you feel | Range | Around a guess of 1,000 | You will miss about |
-|---|---|---|---|
-| Within about 5% | ÷1.11 to ×1.11 | 900 to 1,110 | 4% of the time |
-| Within about 10% | ÷1.19 to ×1.19 | 840 to 1,190 | 8% |
-| Within about 20% | ÷1.31 to ×1.31 | 760 to 1,310 | 18% |
-| Within about 50% | ÷1.49 to ×1.49 | 670 to 1,490 | 43% |
-| No real idea | never wider than ÷1.65 to ×1.65 | 610 to 1,650 | over 60% |
-
-The surprising row is the last one. **Even when you have no idea, a very wide range
-scores almost nothing**, so you accept missing often. Wide-and-safe loses.
-
-**If the score punishes misses heavily.** Another common rule asks for a 90% range
-and adds a big penalty for missing. Then give honest ranges that you think catch the
-answer 9 times in 10. For a range of 40 to 60, a hit costs you 20 points (its
-width), and a true value of 70 costs 220: the width plus a large penalty for being
-10 outside.
-
-**If you are not told,** aim between the two: roughly the "within about 20%"
-row.
+That depends on the scoring rule, which is shown on screen on the day. Read it
+before the first question. Whatever the rule, the aim is the same: a range you
+are about 8 times in 10 sure contains the answer. Check that against your own
+record with the ten-minute check below.
 
 ## Worked example
 
@@ -79,7 +53,7 @@ If the pool is in fact 2 m deep, it holds 100,000 litres, inside your range.
 
 ## Try these
 
-About 60 seconds each. Give a guess and a range before you look.
+Give a guess and a range before you look.
 
 **Q1.** How many seconds are there in a day?
 
@@ -145,8 +119,6 @@ widen them next time. Write your guesses down *before* you look anything up.
 ## Where this comes from
 
 Overconfident ranges are a well-replicated finding (Moore and Healy, 2008). The
-penalty-for-missing score is the Winkler interval score (1972). The low ÷ high rule
-is reported by prep sites and is not confirmed. The table is worked out from that
-rule, assuming your errors spread evenly up and down in ratio terms. Every number
+penalty-for-missing score is the Winkler interval score (1972). Every number
 on this page is recomputed by a test script in this repository
 (`scripts/verify-practice-docs.ts`).
