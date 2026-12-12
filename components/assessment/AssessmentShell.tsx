@@ -18,7 +18,7 @@ export function AssessmentShell({ active, children }: { active: string; children
   ];
 
   return (
-    <Wing wing="consult" scroll>
+    <Wing wing="consult" scroll sky="live">
       <header className="flex shrink-0 items-center justify-between gap-3 border-b border-hairline-strong px-3 py-2">
         <div className="flex items-baseline gap-4">
           <Wordmark />

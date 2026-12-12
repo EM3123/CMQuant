@@ -64,7 +64,7 @@ const TABLES = [
 
 export default function PokerPage() {
   return (
-    <Wing wing="poker" scroll>
+    <Wing wing="poker" scroll sky="live">
       <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col px-5 py-4">
         <nav className="flex shrink-0 items-center justify-between gap-3 border-b border-hairline-strong pb-2.5">
           <Wordmark />

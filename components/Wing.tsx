@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { DragonField } from "@/components/site/DragonField";
+import { SkyDragons } from "@/components/site/SkyDragons";
 
 export type WingName = "comp" | "poker" | "consult";
 
@@ -17,7 +17,7 @@ export function Wing({
   children,
   className = "",
   scroll = false,
-  wallpaper = "engraved",
+  sky = "still",
 }: {
   wing: WingName;
   children: ReactNode;
@@ -33,12 +33,13 @@ export function Wing({
    */
   scroll?: boolean;
   /**
-   * COMP only. `engraved` is the line-art dragon field that textures the
-   * interior pages. The landing page passes `none` and paints the real brand
-   * artwork behind its own hero instead - two different dragons on one screen
-   * is one dragon too many.
+   * The backdrop every page shares: castles on the horizon, stars, dragons
+   * trading fire. `live` animates it - the landing page, the wing indexes and
+   * the lessons pass that. Everything else, every game route included, gets
+   * the default `still`: the same scene as one frozen frame, because nothing
+   * may move during a round.
    */
-  wallpaper?: "engraved" | "none";
+  sky?: "live" | "still";
 }) {
   // `isolate` on the COMP root matters more than it looks. The dragon layer is
   // positioned, and a positioned element paints above its static siblings no
@@ -65,6 +66,7 @@ export function Wing({
           scroll ? "min-h-dvh" : "h-dvh"
         } ${className}`}
       >
+        <SkyDragons mode={sky} />
         {children}
       </div>
     );
@@ -78,6 +80,7 @@ export function Wing({
           scroll ? "min-h-dvh" : "h-dvh"
         } ${className}`}
       >
+        <SkyDragons mode={sky} />
         {children}
       </div>
     );
@@ -90,7 +93,7 @@ export function Wing({
         scroll ? "min-h-dvh" : "h-dvh overflow-clip"
       } ${className}`}
     >
-      {wallpaper === "engraved" && <DragonField />}
+      <SkyDragons mode={sky} />
       {children}
     </div>
   );

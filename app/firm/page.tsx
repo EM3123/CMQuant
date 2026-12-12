@@ -19,7 +19,7 @@ export const metadata: Metadata = {
  */
 export default function FirmPage() {
   return (
-    <Wing wing="comp" scroll>
+    <Wing wing="comp" scroll sky="live">
       <nav className="flex shrink-0 items-center justify-between gap-3 border-b border-hairline px-4 py-2">
         <Wordmark />
         <div className="flex items-center gap-3 whitespace-nowrap text-[10px] uppercase tracking-[0.12em] text-secondary sm:gap-5 sm:tracking-[0.18em]">

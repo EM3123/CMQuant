@@ -200,7 +200,7 @@ const QUANT_COUNT = GAMES.filter((g) => g.wing === "Quant").length;
 
 export default function Home() {
   return (
-    <Wing wing="comp" scroll wallpaper="none">
+    <Wing wing="comp" scroll sky="live">
       <ChallengeJump />
       <ScrollProgress />
 
