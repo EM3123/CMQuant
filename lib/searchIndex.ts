@@ -56,6 +56,7 @@ const PAGES: SearchItem[] = [
   { title: "Home", href: "/", section: "Pages", blurb: "The landing page and every way into the site.", keywords: ["start", "landing"] },
   { title: "Daily", href: "/daily", section: "Pages", blurb: "One game, one seed, one attempt a day, the same for everyone.", keywords: ["daily challenge", "leaderboard", "today"] },
   { title: "My Firm", href: "/firm", section: "Pages", blurb: "Your rank, level, XP, streaks, personal bests and dragon.", keywords: ["profile", "stats", "rank", "xp", "streak", "progress"] },
+  { title: "Friends", href: "/friends", section: "Pages", blurb: "Every challenge board you have been sent or started, and where you stand on each.", keywords: ["leaderboard", "board", "challenge", "scores", "rank"] },
   { title: "Comp", href: "/comp", section: "Pages", blurb: "Computational Thinking: the mental-arithmetic and estimation drills.", keywords: ["computational thinking", "mental arithmetic", "numbers", "games"] },
   { title: "Poker Lab", href: "/poker", section: "Pages", blurb: "Sixty-second drills on pot odds, outs, combinatorics and equity.", keywords: ["poker", "cards", "probability", "games"] },
   { title: "Consulting", href: "/consulting", section: "Pages", blurb: "Case-style estimation and business arithmetic drills.", keywords: ["case", "estimation", "market size", "breakeven", "games"] },

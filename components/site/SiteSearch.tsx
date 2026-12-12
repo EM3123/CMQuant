@@ -113,7 +113,7 @@ export function SiteSearch({ items }: { items: SearchItem[] }) {
         onChange={(e) => update(e.target.value)}
         onKeyDown={onKeyDown}
         placeholder="Try poker, sequence or odds"
-        className="mt-2 w-full rounded-control border border-hairline-strong bg-surface-sunken px-3 py-2.5 text-sm text-primary placeholder:text-muted focus:border-accent-ink focus:outline-none"
+        className="mt-2 min-h-11 w-full rounded-control border border-hairline-strong bg-surface-sunken px-3 py-2.5 text-sm text-primary placeholder:text-muted focus:border-accent-ink focus:outline-none"
       />
 
       <p aria-live="polite" className="sr-only">

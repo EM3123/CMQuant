@@ -145,9 +145,13 @@ export function ResultsCard({
       // instead of saving the name, and Enter on a focused button never
       // pressed it.
       onKeyDown={(e) => {
-        if ((e.target as HTMLElement).closest("input, textarea, select, button, a")) {
-          e.stopPropagation();
-        }
+        const target = e.target as HTMLElement;
+        // A link answers to Enter but not to Space, so Space on a link is
+        // left for the game.
+        const own = target.closest("input, textarea, select, button")
+          ? true
+          : target.closest("a") !== null && e.key === "Enter";
+        if (own) e.stopPropagation();
       }}
       className="flex min-h-0 flex-1 flex-col items-center [justify-content:safe_center] gap-7 overflow-y-auto px-4 py-8"
     >

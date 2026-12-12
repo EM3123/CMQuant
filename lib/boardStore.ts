@@ -22,6 +22,11 @@ import { isGameId, type GameId } from "@/lib/accounts/games";
 const HANDLE_KEY = "cmquant:handle";
 const BOARD_PREFIX = "cmquant:board:";
 const INDEX_KEY = "cmquant:board-index";
+/** Names this player used before. A link shared under an old name still
+ *  carries it, and opening one must not bring the old name back as a second
+ *  player. Only a few are kept: this is a rename, not a history. */
+const FORMER_KEY = "cmquant:handle-former";
+const MAX_FORMER = 6;
 /** Remembered boards. Each is a few hundred bytes, but they pile up one per
  *  challenge the player ever opens, so the oldest are let go. */
 const MAX_REMEMBERED = 40;
@@ -88,12 +93,18 @@ function readHandle(): string | null {
 function writeHandle(raw: string): boolean {
   const handle = cleanHandle(raw);
   if (handle === null) return false;
-  // A rename is the same player. Without this the old name stays on every
-  // remembered board, the new one is added beside it, and from then on each
-  // link this player shares lists them twice.
+  // A rename is the same player, so their lines move to the new name.
+  // Without this the old name stays on every remembered board, the new one
+  // is added beside it, and each link this player shares lists them twice.
   const previous = readHandle();
   if (previous !== null && previous.toLowerCase() !== handle.toLowerCase()) {
-    forgetName(previous);
+    renameOnBoards(previous, handle);
+    // Going back to an old name takes it off the list, or the player would
+    // be hidden from their own boards.
+    const former = [...readFormer(), previous.toLowerCase()].filter(
+      (name, i, all) => name !== handle.toLowerCase() && all.indexOf(name) === i,
+    );
+    writeStorage(FORMER_KEY, JSON.stringify(former.slice(-MAX_FORMER)));
   }
   handleCache = handle;
   writeStorage(HANDLE_KEY, handle);
@@ -137,12 +148,32 @@ function remember(key: string, encoded: string): void {
   writeStorage(INDEX_KEY, JSON.stringify(index));
 }
 
-/** Take one name off every remembered board. */
-function forgetName(name: string): void {
-  const gone = name.toLowerCase();
+function readFormer(): string[] {
+  try {
+    const parsed: unknown = JSON.parse(readStorage(FORMER_KEY) ?? "[]");
+    return Array.isArray(parsed) ? parsed.filter((n): n is string => typeof n === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Lines under one of this player's old names, moved to the current name. */
+function underCurrentName(entries: BoardEntry[], handle: string | null): BoardEntry[] {
+  if (handle === null) return entries;
+  const former = readFormer();
+  if (former.length === 0) return entries;
+  return entries.map((e) => (former.includes(e.name.toLowerCase()) ? { ...e, name: handle } : e));
+}
+
+/** Move one player's lines to their new name on every remembered board. */
+function renameOnBoards(from: string, to: string): void {
+  const old = from.toLowerCase();
   for (const key of readIndex()) {
-    const kept = decodeBoard(readStorage(key)).filter((e) => e.name.toLowerCase() !== gone);
-    writeStorage(key, encodeBoard(kept));
+    const entries = decodeBoard(readStorage(key));
+    if (!entries.some((e) => e.name.toLowerCase() === old)) continue;
+    // mergeBoards settles the case where the new name is already there.
+    const moved = entries.map((e) => (e.name.toLowerCase() === old ? { ...e, name: to } : e));
+    writeStorage(key, encodeBoard(mergeBoards(moved)));
   }
 }
 
@@ -161,10 +192,12 @@ export function useChallengeBoard(
       // board and no seed starts a run on a fresh random seed, and filing
       // those scores under it would compare runs on different questions.
       const params = new URLSearchParams(window.location.search);
-      const fromLink =
-        params.get(PARAM.seed) === seed ? decodeBoard(params.get(PARAM.board)) : EMPTY;
-      const fromStore = decodeBoard(readStorage(key));
       const handle = readHandle();
+      const fromLink = underCurrentName(
+        params.get(PARAM.seed) === seed ? decodeBoard(params.get(PARAM.board)) : EMPTY,
+        handle,
+      );
+      const fromStore = decodeBoard(readStorage(key));
       const mine: BoardEntry[] =
         handle !== null && myScore !== null ? [{ name: handle, score: myScore }] : [];
       return mergeBoards(fromLink, fromStore, mine);

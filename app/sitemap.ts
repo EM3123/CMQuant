@@ -18,6 +18,7 @@ const STATIC_PATHS = [
   "/firm",
   "/market-making",
   "/search",
+  "/friends",
   "/legal/privacy",
   "/legal/terms",
 ];

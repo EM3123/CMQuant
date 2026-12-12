@@ -20,6 +20,9 @@ export function SiteFooter({
       <Link href="/search" className="transition-colors hover:text-primary">
         Search
       </Link>
+      <Link href="/friends" className="transition-colors hover:text-primary">
+        Friends
+      </Link>
       <Link href="/legal/privacy" className="transition-colors hover:text-primary">
         Privacy
       </Link>

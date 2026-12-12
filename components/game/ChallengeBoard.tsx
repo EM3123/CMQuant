@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
+import Link from "next/link";
 import type { BoardEntry } from "@/lib/board";
 
 /**
@@ -118,6 +119,12 @@ export function ChallengeBoard({
         This board travels in the link. Scores are reported by each player&apos;s browser and are
         not verified.
       </p>
+      <Link
+        href="/friends"
+        className="mt-1 inline-flex min-h-11 items-center text-xs text-secondary underline underline-offset-4 transition-colors hover:text-accent-ink"
+      >
+        All your boards
+      </Link>
     </section>
   );
 }
