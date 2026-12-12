@@ -60,7 +60,7 @@ export default function DailyPage() {
           nothing else on it, and it read as unfinished because it was. A daily
           is a fixture: it wants a date, a countdown and a slot number, laid
           out like a board rather than like a landing page. */}
-      <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col justify-center px-5 py-10">
+      <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col [justify-content:safe_center] overflow-y-auto px-5 py-10">
         <div className="border border-hairline-strong">
           <div className="flex items-baseline justify-between border-b border-hairline px-4 py-2">
             <Label>Daily challenge</Label>

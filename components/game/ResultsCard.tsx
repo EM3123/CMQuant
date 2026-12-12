@@ -145,7 +145,7 @@ export function ResultsCard({
   }
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-7 px-4 py-8">
+    <div className="flex min-h-0 flex-1 flex-col items-center [justify-content:safe_center] gap-7 overflow-y-auto px-4 py-8">
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 22, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}

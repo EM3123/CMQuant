@@ -37,7 +37,7 @@ export default function AccountPage() {
         </div>
       </nav>
 
-      <div className="mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col justify-center overflow-y-auto px-5 py-10">
+      <div className="mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col [justify-content:safe_center] overflow-y-auto px-5 py-10">
         <AccountPanel />
       </div>
 
