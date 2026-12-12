@@ -1,13 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { useEffect } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { todayKey, dailySeed, dailyGame, writeDailyResult } from "@/lib/daily";
 import { RunProgress } from "@/components/game/RunProgress";
 import { Wordmark } from "@/components/site/Wordmark";
 import { RunInsights } from "@/components/game/RunInsights";
 import type { Answer } from "@/lib/insights";
 import { SaveRun } from "@/components/account/SaveRun";
+import { ShareButtons } from "@/components/game/ShareButtons";
+import { ChallengeBoard } from "@/components/game/ChallengeBoard";
+import { gameIdFromPath } from "@/lib/board";
+import { useChallengeBoard, useHandle } from "@/lib/boardStore";
 
 /**
  * This is the marketing budget.
@@ -79,7 +83,6 @@ export function ResultsCard({
   assisted?: boolean;
   onReplay: () => void;
 }) {
-  const [copied, setCopied] = useState(false);
   const reduce = useReducedMotion();
   const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
 
@@ -125,27 +128,29 @@ export function ResultsCard({
     });
   }, [assisted, isEndless, seed, gameName, points, correct, attempted, bestStreak]);
 
-  async function copyChallenge() {
-    // An assisted run shares its seed but never its score. The seed is the
-    // useful half anyway - it is what lets somebody play the same questions.
-    const url = assisted
-      ? `${window.location.origin}${challengePath}?seed=${encodeURIComponent(seed)}`
-      : `${window.location.origin}${challengePath}?seed=${encodeURIComponent(
-          seed
-        )}&s=${points}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Clipboard is blocked outside a secure context. Fall back to showing
-      // the URL so the share is still possible by hand.
-      window.prompt("Copy this challenge link", url);
-    }
-  }
+  // The friends board is for the timed round only, and only for a run that
+  // counts: an assisted run has no score to post, and an endless run is
+  // measured in depth, which a board of points would misreport.
+  const gameId = gameIdFromPath(challengePath);
+  const counts = !assisted && !isEndless && attempted >= 1;
+  const myScore = counts ? points : null;
+  const [handle, setHandle] = useHandle();
+  const board = useChallengeBoard(isEndless ? null : gameId, seed, myScore);
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col items-center [justify-content:safe_center] gap-7 overflow-y-auto px-4 py-8">
+    <div
+      // Every game listens on the window for Space and Enter to start the
+      // next run. A key pressed inside a control on this card belongs to that
+      // control: without this, Enter in the name field restarted the game
+      // instead of saving the name, and Enter on a focused button never
+      // pressed it.
+      onKeyDown={(e) => {
+        if ((e.target as HTMLElement).closest("input, textarea, select, button, a")) {
+          e.stopPropagation();
+        }
+      }}
+      className="flex min-h-0 flex-1 flex-col items-center [justify-content:safe_center] gap-7 overflow-y-auto px-4 py-8"
+    >
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 22, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -246,37 +251,30 @@ export function ResultsCard({
         </div>
       </motion.div>
 
-      <div className="relative flex flex-wrap items-center justify-center gap-3">
-        {/* AnimatePresence earns its place here and almost nowhere else on the
-            site: this is an element React removes from the tree, and CSS
-            cannot animate something that is already gone. */}
-        <AnimatePresence>
-          {copied && (
-            <motion.span
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
-              className="pointer-events-none absolute -top-9 rounded-control border border-hairline-strong bg-surface-raised px-4 py-1.5 text-[10px] uppercase tracking-[0.18em] text-accent-ink"
-            >
-              Link copied
-            </motion.span>
-          )}
-        </AnimatePresence>
-
+      <div className="flex flex-col items-center gap-3">
         <button
           onClick={onReplay}
           className="rounded-control border border-hairline-strong px-7 py-3 text-xs uppercase tracking-[0.18em] text-primary transition-colors hover:border-accent-ink hover:text-accent-ink"
         >
           Play again
         </button>
-        <button
-          onClick={copyChallenge}
-          className="rounded-control border border-hairline px-7 py-3 text-xs uppercase tracking-[0.18em] text-secondary transition-colors hover:border-accent-ink hover:text-accent-ink"
-        >
-          Challenge a friend
-        </button>
+        {/* An assisted run shares its seed but never its score. The seed is
+            the useful half anyway - it is what lets somebody play the same
+            questions. Endless shares the challenge link alone. */}
+        <ShareButtons
+          gameId={isEndless ? null : gameId}
+          path={challengePath}
+          seed={seed}
+          score={points}
+          handle={handle}
+          board={board}
+          scoreless={assisted}
+        />
       </div>
+
+      {!isEndless && (
+        <ChallengeBoard entries={board} handle={handle} onHandle={setHandle} myScore={myScore} />
+      )}
 
       <RunProgress
         gameName={gameName}

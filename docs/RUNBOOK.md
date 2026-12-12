@@ -14,7 +14,7 @@ the code works — [`CONTRIBUTING.md`](CONTRIBUTING.md) does that.
 | Thing | State | Whose job |
 | --- | --- | --- |
 | The site | Live at cm-quant.vercel.app, deploys on every push to `main` | — |
-| Games | 12, all playable, all in the daily rotation | done |
+| Games | 21, all playable, all in the daily rotation | done |
 | Accounts code | Merged and working | done |
 | **Accounts in production** | **Off. The three Supabase keys are not in Vercel.** | **Edmund, §2** |
 | Supabase project | Created, tables and policies checked | Cameron |

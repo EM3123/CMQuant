@@ -16,6 +16,7 @@ import {
 import { Wordmark } from "@/components/site/Wordmark";
 import { AccountLink } from "@/components/account/AccountLink";
 import { DragonPet, PetLadder } from "@/components/site/DragonPet";
+import { DailyReminder } from "@/components/site/DailyReminder";
 
 /**
  * One puzzle a day, one attempt, the same for everybody.
@@ -137,6 +138,15 @@ export default function DailyPage() {
             />
           </div>
         )}
+
+        <div className="mt-6 border border-hairline-strong">
+          <div className="flex items-baseline justify-between border-b border-hairline px-4 py-2">
+            <Label>Come back tomorrow</Label>
+          </div>
+          <div className="px-5 py-5">
+            <DailyReminder />
+          </div>
+        </div>
 
         {/* The pet lives here rather than on the front page, because this is
             the page about coming back and it is the thing the pet measures.

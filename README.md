@@ -1,7 +1,7 @@
 # CMQuant
 
 **CM stands for Computational Mathematics.** Short, timed, procedurally generated
-games for mental arithmetic, estimation and probability. Twelve games are
+games for mental arithmetic, estimation and probability. Twenty-one games are
 playable; the poker wing teaches the same quantitative skills through simulated
 cards and carries no money, wagering or prizes of any kind.
 

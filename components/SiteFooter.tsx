@@ -17,6 +17,9 @@ export function SiteFooter({
 }) {
   const links = (
     <span className="inline-flex gap-3">
+      <Link href="/search" className="transition-colors hover:text-primary">
+        Search
+      </Link>
       <Link href="/legal/privacy" className="transition-colors hover:text-primary">
         Privacy
       </Link>

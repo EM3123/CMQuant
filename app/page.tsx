@@ -228,6 +228,11 @@ export default function Home() {
             <span className="sm:hidden">Firm</span>
             <span className="max-sm:hidden">My Firm</span>
           </Link>
+          {/* Wide screens only: the phone nav is already full, and the footer
+              carries the same link on every page. */}
+          <Link href="/search" className="transition-colors hover:text-primary max-sm:hidden">
+            Search
+          </Link>
           <AccountLink />
         </div>
       </nav>
