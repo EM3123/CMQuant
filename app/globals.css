@@ -450,60 +450,83 @@ body {
   }
 }
 
-/* One round of the duel, in the dragon's own facing (+x is toward the
-   enemy). Wind back, lunge while the fire comes out, drift home; then, half a
-   cycle later when the other dragon lunges, get knocked back and recover.
-   The second dragon runs the same keyframe mirrored and 6s behind. */
-@keyframes sky-duel {
-  0%,
-  8% {
-    transform: translate(0, 0);
+/* The duel. The two dragons fly one ring around a shared centre, half a turn
+   apart, so they close on each other, pass - one over, one under - and bank
+   round at the far side to come back.
+
+   The ring is two plain animations on nested elements: left-right on one,
+   up-down on the next, a quarter turn out of step. Each eases like a sine
+   wave, and a sine against a cosine is a circle. --ox and --oy are the ring's
+   half-width and half-height, set per dragon. */
+@keyframes sky-orbit-x {
+  from {
+    transform: translateX(calc(var(--ox) * -1));
   }
-  13% {
-    transform: translate(-1.6em, 0.4em);
-    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  19% {
-    transform: translate(3em, -0.6em);
-  }
-  36% {
-    transform: translate(2em, -0.2em);
-  }
-  46%,
-  64% {
-    transform: translate(0, 0);
-    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  69% {
-    transform: translate(-2.6em, -1.6em);
-  }
-  78% {
-    transform: translate(-1.2em, -0.6em);
-  }
-  90%,
-  100% {
-    transform: translate(0, 0);
+  to {
+    transform: translateX(var(--ox));
   }
 }
 
-/* The breath, on the same 12s clock: it leaves the mouth short and stretches
-   out to full length, burns, and dies away. */
+@keyframes sky-orbit-y {
+  from {
+    transform: translateY(var(--oy));
+  }
+  to {
+    transform: translateY(calc(var(--oy) * -1));
+  }
+}
+
+/* Facing follows travel: right for the first half of the ring, left for the
+   second. The turn is a quick squash through zero width, which reads as the
+   dragon banking round rather than snapping to its mirror image. */
+@keyframes sky-face {
+  0% {
+    transform: scaleX(0);
+  }
+  3%,
+  47% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0);
+  }
+  53%,
+  97% {
+    transform: scaleX(-1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+/* Nose up on the climb, nose down on the dive. */
+@keyframes sky-tilt {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+/* The breath, once per crossing: it leaves the mouth short just after the
+   turn, stretches to full length while the two close, and dies as they pass. */
 @keyframes sky-breath {
   0%,
-  17% {
+  12% {
     opacity: 0;
     transform: scaleX(0.15);
   }
-  19% {
+  15% {
     opacity: 1;
     transform: scaleX(0.5);
   }
-  24%,
-  34% {
+  21%,
+  42% {
     opacity: 1;
     transform: scaleX(1);
   }
-  39%,
+  49%,
   100% {
     opacity: 0;
     transform: scaleX(1);
@@ -526,24 +549,38 @@ body {
   animation: sky-twinkle 5s ease-in-out infinite alternate;
 }
 
-@utility sky-duel {
-  animation: sky-duel 12s ease-in-out infinite;
+/* One lap of the ring is --lap. The two halves of the ring are one sweep
+   each way, hence half a lap and `alternate`. */
+@utility sky-orbit-x {
+  animation: sky-orbit-x calc(var(--lap) / 2) cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+
+@utility sky-orbit-y {
+  animation: sky-orbit-y calc(var(--lap) / 2) cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+
+@utility sky-face {
+  animation: sky-face var(--lap) linear infinite;
+}
+
+@utility sky-tilt {
+  animation: sky-tilt calc(var(--lap) / 2) cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
 }
 
 @utility sky-breath {
-  animation: sky-breath 12s linear infinite;
+  animation: sky-breath calc(var(--lap) / 2) linear infinite;
 }
 
 /* On game routes the scene is a still: nothing moves during a round. Reduced
    motion gets the same still. The global clamp above would only shorten
    these, which spins an infinite loop at full speed, so they are removed
    outright and every element falls back to the pose set inline. */
-[data-sky-still] :is(.sky-flight, .sky-bob, .sky-flap, .sky-star, .sky-duel, .sky-breath) {
+[data-sky-still] :is(.sky-flight, .sky-bob, .sky-flap, .sky-star, .sky-orbit-x, .sky-orbit-y, .sky-face, .sky-tilt, .sky-breath) {
   animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.sky-flight, .sky-bob, .sky-flap, .sky-star, .sky-duel, .sky-breath) {
+  :is(.sky-flight, .sky-bob, .sky-flap, .sky-star, .sky-orbit-x, .sky-orbit-y, .sky-face, .sky-tilt, .sky-breath) {
     animation: none !important;
   }
 }

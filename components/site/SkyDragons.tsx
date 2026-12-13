@@ -16,8 +16,8 @@ import {
 
 /**
  * The backdrop behind every page: castles along the horizon, a field of faint
- * stars, two dragons of different sizes trading fire across the top of the
- * screen, and smaller ones crossing in the distance.
+ * stars, two dragons of different sizes circling each other and trading fire
+ * across the top of the screen, and smaller ones crossing in the distance.
  *
  * It never gets in the way of a game:
  * - it is fixed behind the content (`-z-10`), takes no pointer events, is
@@ -95,7 +95,7 @@ function Dragon({ stillFrame, flap }: { stillFrame: number; flap: number }) {
 }
 
 /** A breath of fire at the dragon's mouth: red flame round a gold core. */
-function Fire({ delay, lit }: { delay: number; lit: boolean }) {
+function Fire({ delay, lit, strength }: { delay: number; lit: boolean; strength: number }) {
   return (
     <div
       className="sky-breath absolute origin-left"
@@ -107,45 +107,87 @@ function Fire({ delay, lit }: { delay: number; lit: boolean }) {
         animationDelay: `${delay}s`,
       }}
     >
-      <div className="absolute inset-0 text-scots-rose">
-        <Stack frames={FIRE_OUTER} rows={FIRE_ROWS} stillFrame={2} duration={0.56} />
-      </div>
-      <div className="absolute inset-0 text-gold-leaf">
-        <Stack frames={FIRE_CORE} rows={FIRE_ROWS} stillFrame={2} duration={0.56} />
+      {/* The fire is the one loud thing in the scene, so it carries its own
+          strength rather than the dragon's: at the dragon's it cannot be seen. */}
+      <div
+        className="absolute inset-0 origin-left"
+        style={{ opacity: strength, transform: "scale(1.45)" }}
+      >
+        <div className="absolute inset-0 text-scots-rose">
+          <Stack frames={FIRE_OUTER} rows={FIRE_ROWS} stillFrame={2} duration={0.56} />
+        </div>
+        <div className="absolute inset-0 text-gold-leaf">
+          <Stack frames={FIRE_CORE} rows={FIRE_ROWS} stillFrame={2} duration={0.56} />
+        </div>
       </div>
     </div>
   );
 }
 
+const LAP = 15; // seconds for one ring of the duel
+
 /**
- * One of the two duellists. Both run the same 12-second duel keyframe in
- * their own facing; the second is mirrored and half a cycle behind, so they
- * take turns: wind back, lunge, breathe fire - and the other recoils.
+ * One of the two duellists. Both fly the same ring around the same centre,
+ * the second half a lap behind, so they are always on opposite sides: they
+ * close on each other breathing fire, pass one over the other, bank round at
+ * the far side and come back. See the sky-orbit keyframes in globals.css.
+ *
+ * Each layer does one thing, outermost first: place the ring, sweep left and
+ * right, sweep up and down, face the way it is going, tilt with the climb.
+ * The inline transforms are the pose shown when nothing animates.
  */
 function Duellist({
-  place,
   size,
   opacity,
-  mirror,
-  delay,
+  fire,
+  ring,
+  second,
+  flap,
   stillFrame,
   lit,
 }: {
-  place: CSSProperties;
   size: string;
   opacity: number;
-  mirror?: boolean;
-  delay: number;
+  fire: number;
+  ring: [string, string];
+  second?: boolean;
+  flap: number;
   stillFrame: number;
   lit: boolean;
 }) {
+  const start = second ? -LAP / 2 : 0;
+  const vars = { "--lap": `${LAP}s`, "--ox": ring[0], "--oy": ring[1] } as CSSProperties;
   return (
-    <div className="absolute w-max" style={{ ...place, fontSize: size, opacity }}>
-      <div style={{ transform: mirror ? "scaleX(-1)" : undefined }}>
-        <div className="sky-duel" style={{ animationDelay: `${delay}s` }}>
-          <div className="sky-bob relative" style={{ animationDelay: `${delay / 3}s` }}>
-            <Dragon stillFrame={stillFrame} flap={mirror ? 1.05 : 1.25} />
-            <Fire delay={delay} lit={lit} />
+    <div
+      className="absolute left-1/2 top-[26vh] w-max"
+      style={{ ...vars, fontSize: size, transform: "translate(-50%, -50%)" }}
+    >
+      <div
+        className="sky-orbit-x"
+        style={{
+          transform: `translateX(calc(var(--ox) * ${second ? 0.8 : -0.8}))`,
+          animationDelay: `${start}s`,
+        }}
+      >
+        <div
+          className="sky-orbit-y"
+          style={{
+            transform: `translateY(calc(var(--oy) * ${second ? 0.5 : -0.5}))`,
+            animationDelay: `${start - LAP / 4}s`,
+          }}
+        >
+          <div
+            className="sky-face"
+            style={{ transform: `scaleX(${second ? -1 : 1})`, animationDelay: `${start}s` }}
+          >
+            <div className="sky-tilt relative" style={{ animationDelay: `${start}s` }}>
+              <div style={{ opacity }}>
+                <Dragon stillFrame={stillFrame} flap={flap} />
+              </div>
+              {/* Both breathe on every crossing, the second a beat late so the
+                  two flames do not move as one. */}
+              <Fire delay={second ? 0.3 : 0} lit={lit} strength={fire} />
+            </div>
           </div>
         </div>
       </div>
@@ -230,19 +272,23 @@ export function SkyDragons({ mode = "still" }: { mode?: "live" | "still" }) {
       ))}
 
       <Duellist
-        place={{ left: "22vw", top: "7vh" }}
         size="clamp(3px, 0.55vw, 8px)"
-        opacity={0.11}
-        delay={0}
+        opacity={0.2}
+        // Frozen behind a game, the one lit flame is a mark on the page for a
+        // whole round, so it is turned well down there.
+        fire={still ? 0.2 : 0.62}
+        ring={["21vw", "7vh"]}
+        flap={1.25}
         stillFrame={2}
         lit
       />
       <Duellist
-        place={{ right: "24vw", top: "3vh" }}
         size="clamp(2.5px, 0.4vw, 6px)"
-        opacity={0.09}
-        mirror
-        delay={-6}
+        opacity={0.16}
+        fire={0.52}
+        ring={["24vw", "10vh"]}
+        second
+        flap={1.05}
         stillFrame={7}
         lit={false}
       />
