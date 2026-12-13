@@ -17,6 +17,7 @@ import { Wordmark } from "@/components/site/Wordmark";
 import { AccountLink } from "@/components/account/AccountLink";
 import { DragonPet, PetLadder } from "@/components/site/DragonPet";
 import { DailyReminder } from "@/components/site/DailyReminder";
+import { DailyEmail } from "@/components/site/DailyEmail";
 
 /**
  * One puzzle a day, one attempt, the same for everybody.
@@ -145,6 +146,7 @@ export default function DailyPage() {
           </div>
           <div className="px-5 py-5">
             <DailyReminder />
+            <DailyEmail />
           </div>
         </div>
 

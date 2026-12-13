@@ -300,7 +300,70 @@ missing from the rotation or the landing page.
 
 ---
 
-## 8. Things that are deliberately not done
+## 8. Turn the daily email on — Edmund, 20 minutes plus DNS
+
+The code is deployed and switched off. Until the five variables below exist,
+the sign-up box is not drawn, every email route answers 503, and nothing is
+sent. Nothing here needs Supabase.
+
+How it works: a player types an address on `/daily` and gets one confirmation
+link. Pressing the button that link leads to puts the address in a Resend
+segment. Once a day Vercel calls `/api/cron/daily-email`, which sends one
+broadcast to that segment. Resend adds the unsubscribe link and honours it.
+
+**You need a domain you own.** Resend only sends to other people from a domain
+you have verified, and `cm-quant.vercel.app` is Vercel's, not yours. Resend's
+free plan covers the rest: 1,000 subscribers for broadcasts, and 100
+confirmation emails a day.
+
+1. Make a Resend account. Add your domain there, add the DNS records it
+   shows at your registrar, and wait for it to say verified.
+2. Create a segment (Resend's name for a list of contacts), call it `daily`,
+   and copy its ID.
+3. Create an API key with full access. Copy it once.
+
+   The exact menu names are Resend's and may have moved; these three things
+   are what you are looking for.
+4. In Vercel → **Settings → Environment Variables**, add:
+
+   | Name | Value |
+   |---|---|
+   | `RESEND_API_KEY` | the `re_…` key — tick **Sensitive** |
+   | `EMAIL_FROM` | `CMQuant <daily@your-domain>` |
+   | `RESEND_SEGMENT_ID` | the segment ID from step 2 |
+   | `EMAIL_SECRET` | 32 or more random characters — tick **Sensitive** |
+   | `CRON_SECRET` | another 32 or more random characters — tick **Sensitive** |
+   | `NEXT_PUBLIC_EMAIL_REMINDERS` | `on` |
+
+5. Redeploy, as in 2c. The last variable is baked in at build time.
+6. Check it: `/daily` now shows "Or email me the daily". Sign up with your own
+   address, confirm from the email, and look for yourself in the Resend
+   segment. The reminder goes out between 13:00 and 14:00 UTC; Vercel's free
+   plan picks the minute.
+
+7. Add a rate limit. In Vercel's firewall, limit `/api/email/subscribe` to a
+   handful of requests a minute per IP (check what your Vercel plan allows;
+   this was not looked up). The route already sends at most one
+   confirmation per inbox per day, but nothing in the code stops a script
+   asking for a long list of different addresses; this does.
+
+The API key and both secrets are passwords: Vercel and nowhere else. Changing
+`EMAIL_SECRET` only voids confirmation links not yet used.
+
+Not yet tested against a real Resend account — `npm run verify:email` covers
+the signed links, the message bodies and the request shapes with a fake
+network. Three things to watch on the first real run: what Resend answers when
+somebody confirms twice (the code treats 409 as fine and anything else as a
+failure); that somebody who unsubscribed and signs up again is really
+re-subscribed; and whether Resend's broadcast list comes newest first. The
+last matters only if Vercel ever runs the schedule twice at once.
+
+To switch it off: remove `NEXT_PUBLIC_EMAIL_REMINDERS` and redeploy. To stop
+the sends at once, remove `RESEND_API_KEY`.
+
+---
+
+## 9. Things that are deliberately not done
 
 So nobody "fixes" them:
 

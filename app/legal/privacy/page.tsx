@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage, H2 } from "@/components/legal/LegalPage";
+import { EMAIL_REMINDERS } from "@/lib/email/flag";
 
 export const metadata: Metadata = {
   title: "Privacy — CMQuant",
@@ -73,6 +74,29 @@ export default function PrivacyPage() {
         removes your email, your username and every saved run at once, and it
         cannot be undone.
       </p>
+
+      {/* Shown only while the daily email is switched on, so this page never
+          describes something the site is not doing. */}
+      {EMAIL_REMINDERS && (
+        <>
+          <H2>If you ask for the daily email</H2>
+          <p>
+            The daily page can email you a reminder once a day. It is off
+            unless you ask for it, and asking takes two steps: you type your
+            address, and you confirm from a link sent to it. Until you confirm
+            you are not on the list, though the confirmation email itself is
+            sent through Resend and appears in its sending records like any
+            other email.
+          </p>
+          <p>
+            Once you confirm, your email address is stored with Resend, the
+            service that sends the emails, and is used for that one daily
+            reminder and nothing else. It is not linked to your scores or to an
+            account. Every reminder has an unsubscribe link, and using it stops
+            the emails.
+          </p>
+        </>
+      )}
 
       <H2>Cookies</H2>
       <p>
